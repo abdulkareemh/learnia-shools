@@ -1,0 +1,59 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+*.md
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Laravel
+/storage/*.key
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/testing
+/storage/framework/views
+/.env
+/.env.backup
+/.env.example
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+
+# Docker
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Testing
+/tests
+/phpunit.xml
+/phpunit.xml.dist
+/.phpunit.cache
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+.editorconfig
+.php_cs
+.php_cs.cache
+.php-cs-fixer.cache

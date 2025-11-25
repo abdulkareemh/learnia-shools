@@ -1,0 +1,242 @@
+erDiagram
+
+    USERS {
+        int id PK
+        string name
+        string email
+        string phone
+        boolean is_active
+        string device_fingerprint
+        string last_login_ip
+        datetime email_verified_at
+        string password
+        string remember_token
+        datetime created_at
+        datetime updated_at
+    }
+
+    STUDENTS {
+        int id PK
+        int user_id FK
+        int grade_year
+        datetime created_at
+        datetime updated_at
+    }
+
+    TEACHERS {
+        int id PK
+        int user_id FK
+        string specialization
+        string bio
+        datetime created_at
+        datetime updated_at
+    }
+
+    USER_SESSIONS {
+        int id PK
+        int user_id FK
+        string token_id
+        string device_fingerprint
+        string ip
+        boolean is_active
+        datetime last_seen_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    OTP_CODES {
+        int id PK
+        string phone
+        string code
+        int attempts
+        datetime expires_at
+        boolean consumed
+        datetime created_at
+        datetime updated_at
+    }
+
+    STUDY_YEARS {
+        int id PK
+        string name
+        int sequence
+        datetime created_at
+        datetime updated_at
+    }
+
+    VIDEOS {
+        int id PK
+        string path_master
+        string path_hls
+        int duration
+        boolean is_encrypted
+        string drm_level
+        string extra
+        datetime created_at
+        datetime updated_at
+    }
+
+    COURSES {
+        int id PK
+        int teacher_id FK
+        int study_year_id FK
+        string title
+        string slug
+        string description
+        int intro_video_id FK
+        boolean is_published
+        int yearly_price
+        datetime deleted_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    LESSONS {
+        int id PK
+        int course_id FK
+        string title
+        int video_id FK
+        int order
+        boolean is_free_preview
+        datetime deleted_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    LESSON_ASSETS {
+        int id PK
+        int lesson_id FK
+        string type
+        string path
+        string url
+        string title
+        int order
+        datetime created_at
+        datetime updated_at
+    }
+
+    COURSE_ENROLLMENTS {
+        int id PK
+        int course_id FK
+        int student_id FK
+        datetime enrolled_at
+        datetime expires_at
+        string status
+        datetime created_at
+        datetime updated_at
+    }
+
+    EXAMS {
+        int id PK
+        int course_id FK
+        string title
+        int total_score
+        boolean is_published
+        datetime deleted_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    QUESTIONS {
+        int id PK
+        int exam_id FK
+        string type
+        string body
+        string options
+        string correct_answer
+        int score
+        int order
+        datetime created_at
+        datetime updated_at
+    }
+
+    EXAM_ATTEMPTS {
+        int id PK
+        int exam_id FK
+        int student_id FK
+        datetime started_at
+        datetime submitted_at
+        int score
+        string answers
+        string meta
+        datetime created_at
+        datetime updated_at
+    }
+
+    RATINGS {
+        int id PK
+        int course_id FK
+        int student_id FK
+        int teacher_id FK
+        int stars
+        string comment
+        boolean is_visible
+        datetime created_at
+        datetime updated_at
+    }
+
+    ANNOUNCEMENTS {
+        int id PK
+        int course_id FK
+        string audience
+        string title
+        string body
+        datetime published_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    MESSAGES {
+        int id PK
+        int course_id FK
+        int teacher_id FK
+        int student_id FK
+        string body
+        string attachments
+        datetime read_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    ACTIVITY_LOGS {
+        int id PK
+        int user_id FK
+        string action
+        string metadata
+        string ip
+        string device_fingerprint
+        datetime created_at
+        datetime updated_at
+    }
+
+    USERS ||--o| STUDENTS : has_one
+    USERS ||--o| TEACHERS : has_one
+    USERS ||--o{ USER_SESSIONS : has_many
+    USERS ||--o{ ACTIVITY_LOGS : has_many
+
+    STUDY_YEARS ||--o{ COURSES : has_many
+    TEACHERS ||--o{ COURSES : teaches
+
+    VIDEOS ||--o{ LESSONS : used_by
+    VIDEOS ||--o{ COURSES : intro_for
+
+    COURSES ||--o{ LESSONS : has_many
+    LESSONS ||--o{ LESSON_ASSETS : has_many
+
+    COURSES ||--o{ COURSE_ENROLLMENTS : has_many
+    STUDENTS ||--o{ COURSE_ENROLLMENTS : has_many
+
+    COURSES ||--o{ EXAMS : has_many
+    EXAMS ||--o{ QUESTIONS : has_many
+
+    EXAMS ||--o{ EXAM_ATTEMPTS : has_many
+    STUDENTS ||--o{ EXAM_ATTEMPTS : has_many
+
+    COURSES ||--o{ RATINGS : has_many
+    STUDENTS ||--o{ RATINGS : writes
+    TEACHERS ||--o{ RATINGS : receives
+
+    COURSES ||--o{ ANNOUNCEMENTS : has_many
+
+    COURSES ||--o{ MESSAGES : context
+    TEACHERS ||--o{ MESSAGES : sends
+    STUDENTS ||--o{ MESSAGES : receives
